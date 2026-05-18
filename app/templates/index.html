@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smooth METAR Reader</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Smooth METAR Reader</h1>
+    <p class="subtitle">Decode raw METAR observations into a human-readable report.</p>
+  </header>
+
+  <main>
+    <section class="input-card">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="paste" role="tab" aria-selected="true">Paste METAR</button>
+        <button class="tab" data-tab="fetch" role="tab" aria-selected="false">Fetch by ICAO</button>
+      </div>
+
+      <div class="tab-panel active" data-panel="paste">
+        <label for="metar-input" class="visually-hidden">Raw METAR</label>
+        <textarea
+          id="metar-input"
+          rows="3"
+          placeholder="KSFO 161853Z 28012G18KT 250V310 10SM FEW015 SCT200 18/12 A3001 RMK AO2 SLP163"
+        ></textarea>
+        <button id="decode-btn" class="primary">Decode</button>
+      </div>
+
+      <div class="tab-panel" data-panel="fetch">
+        <label for="icao-input" class="visually-hidden">ICAO code</label>
+        <input id="icao-input" type="text" maxlength="4" placeholder="KSFO" autocapitalize="characters" />
+        <button id="fetch-btn" class="primary">Fetch &amp; Decode</button>
+        <p class="hint">Live observations from aviationweather.gov.</p>
+      </div>
+
+      <div id="error-banner" class="error-banner" hidden></div>
+    </section>
+
+    <section id="results" class="results" hidden>
+      <div class="card raw-card">
+        <div class="raw-header">
+          <div>
+            <span class="station" id="r-station"></span>
+            <span class="observed" id="r-observed"></span>
+            <span class="modifier" id="r-modifier"></span>
+          </div>
+        </div>
+        <pre class="raw" id="r-raw"></pre>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Wind</h2>
+          <div id="wind-compass" class="wind-compass"></div>
+          <p class="card-desc" id="r-wind-desc"></p>
+        </div>
+
+        <div class="card">
+          <h2>Visibility</h2>
+          <p class="big" id="r-vis-big"></p>
+          <p class="card-desc" id="r-vis-desc"></p>
+        </div>
+
+        <div class="card">
+          <h2>Temp / Altimeter</h2>
+          <p class="big" id="r-temp"></p>
+          <p class="card-desc" id="r-altim"></p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Weather</h2>
+          <div class="chips" id="r-weather"></div>
+        </div>
+
+        <div class="card">
+          <h2>Clouds</h2>
+          <div id="clouds-diagram" class="clouds-diagram"></div>
+        </div>
+      </div>
+
+      <details class="card remarks-card" id="remarks-block" hidden>
+        <summary>Remarks</summary>
+        <pre id="r-remarks"></pre>
+      </details>
+
+      <div class="card remarks-card" id="unrecognized-block" hidden>
+        <h2>Unrecognized tokens</h2>
+        <p id="r-unrecognized" class="card-desc"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/compass.js"></script>
+  <script src="/static/js/clouds.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
